@@ -5,10 +5,10 @@ on:
     inputs:
       python-versions:
         description: >-
-          JSON list of the Python versions to test. Defaults to every supported version, 3.10 to 3.15; a repository
-          that does not pass on all of them yet can narrow it, for example '["3.10", "3.11"]'.
+          JSON list of the Python versions to test. Defaults to 3.11 to 3.15; to narrow it, pass for example
+          '["3.11", "3.12"]'.
         required: false
-        default: '["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]'
+        default: '["3.11", "3.12", "3.13", "3.14", "3.15"]'
         type: string
 
 defaults:
@@ -25,7 +25,7 @@ jobs:
       # Report every Python version's result instead of cancelling the others when one fails.
       fail-fast: false
       matrix:
-        os: ["ubuntu-22.04"]
+        os: ["ubuntu-24.04"]
         python: ${{ fromJSON(inputs.python-versions) }}
 
     runs-on: ${{ matrix.os }}
