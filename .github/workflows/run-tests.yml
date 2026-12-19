@@ -31,8 +31,8 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      - run: echo "🔎 The job was triggered from repository ${{ github.repository }} and branch ${{ github.ref }}"
-      - run: echo "🐧 This job is now running on a ${{ runner.os }} server hosted by GitHub!"
+      - run: echo "The job was triggered from repository ${{ github.repository }} and branch ${{ github.ref }}"
+      - run: echo "This job is now running on a ${{ runner.os }} server hosted by GitHub!"
 
       #----------------------------------------------
       #       check-out repo and set-up python
